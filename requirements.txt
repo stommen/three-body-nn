@@ -1,0 +1,7 @@
+# Tested with Python 3.13. For a CPU-only PyTorch (smaller download):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy>=1.26
+torch>=2.2
+rebound>=4.0
+matplotlib>=3.8
+pytest>=8.0
