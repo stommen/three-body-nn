@@ -30,6 +30,10 @@ relative energy errors above 10⁻³ and a few even fling a body out to |x| ≈ 
 with a speed of ~350, which is the integrator failing, not physics. Training on
 those would teach the network wrong physics. So every trajectory whose energy
 is not conserved to 10⁻⁶ is dropped (330 of 4000, 8 %).
+The TIF285 project faced the same issue with the Brutus data: there, about
+1400 of 9000 trajectories that ended at (0, 0) for all particles were removed
+before training. Cleaning out invalid simulations is a normal, documented step;
+the point is to say how many and why.
 *Honest caveat:* the cut removes some of the hardest close-encounter cases,
 so the test set is slightly easier than the true distribution. The same cut is
 applied to every split, so the comparison between models is fair.
@@ -181,7 +185,11 @@ way?** In this run the LSTM had about 15 % lower test MAE (0.251 vs 0.296)
 at similar size, consistently over both seeds. A plausible reason: the LSTM
 produces the whole trajectory as one connected sequence, so neighbouring times
 share computation and the output is smooth in time, whereas the MLP must
-re-derive each time point from scratch. The MLP could still win in other
+re-derive each time point from scratch. This is the opposite of the TIF285
+result, where the LSTM models did worse than Dense_10. Differences that could
+explain it: here the LSTM is fed (t, x₂, y₂) at every step instead of a single
+initial position, it is larger (2 × 128 units vs 64), and it was trained for
+150 epochs with a learning-rate schedule. The MLP could still win in other
 settings: it can be queried at any single time without running through the
 earlier ones, it is what Breen et al. tuned, and the input (t, x₂, y₂) already
 determines the answer, so memory is not strictly needed. I did not tune either

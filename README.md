@@ -19,11 +19,27 @@ the MLP (0.31 → 0.09) and **2.7×** for the LSTM (0.18 → 0.07), at a cost of
 mainly model error rather than the chaos limit, and that the networks are about
 10× less sensitive to their initial conditions than the true dynamics.
 
-This extends a course project in TIF285 (Learning from data, Chalmers), done by
-Oscar Stommendal and Jonatan Haraldsson in Keras
-([report](https://stommen.github.io/reports/project_2_tif285/)), whose
-"future work" was to tune the constraint weight α. This repository is a fresh
-re-implementation in PyTorch, with new data and a held-out evaluation.
+This extends a course project in TIF285 (Learning from data, Chalmers,
+October 2024), done by Jonatan Haraldsson and Oscar Stommendal in Keras
+([report](https://stommen.github.io/reports/project_2_tif285/)). That project
+trained dense, Conv1D and LSTM networks on the Brutus data of Breen et al.,
+found a 10-layer dense network (Dense_10) best, and added an energy term to the
+MAE loss with α = 0.01. The energy term improved energy conservation but made
+trajectories visually less similar to Brutus, and the report suggested tuning α
+as future work. This repository is a fresh re-implementation in PyTorch that
+does that, with new data and a held-out evaluation.
+
+### What is new compared with the TIF285 project
+
+| | TIF285 (2024) | This repository |
+|---|---|---|
+| Framework | Keras | PyTorch |
+| Data | Brutus data from Breen et al. (7623 trajectories after cleaning) | Own REBOUND/IAS15 simulations (3670 after a quality cut), regenerable from a script |
+| Split | 90 % train / 10 % validation | 70 / 15 / 15 train / validation / **held-out test** by initial condition |
+| Evaluation | Mainly visual comparison of trajectories, one-trajectory energy plot | Test MAE, error vs horizon, energy drift vs time, perturbation test, all over 550 test trajectories |
+| Energy term α | α = 0.01, chosen by trying a few values | Sweep over 6 values × 2 seeds, α chosen on validation by a fixed rule |
+| Body 3 | From the centre-of-mass condition | Same, plus zero total momentum for its velocity |
+| Recurrent model | LSTM models did worse than Dense_10 | LSTM did better than the dense MLP (see Results) |
 
 ## Results
 
@@ -132,8 +148,10 @@ See [WALKTHROUGH.md](WALKTHROUGH.md) for the reasoning behind each choice.
 
 ## Credits and references
 
-- Original course project: O. Stommendal and J. Haraldsson, TIF285 Learning
-  from data, Chalmers University of Technology.
+- Original course project: J. Haraldsson and O. Stommendal, "Project 2: The
+  Three-body Problem – Solving a Chaotic Motion Problem Using Deep Neural
+  Networks", TIF285 Learning from Data, Chalmers University of Technology
+  (October 2024).
 - P. G. Breen, C. N. Foley, T. Boekholt, S. Portegies Zwart, "Newton versus the
   machine: solving the chaotic three-body problem using deep neural networks",
   MNRAS 494, 2465 (2020), arXiv:1910.07291.
