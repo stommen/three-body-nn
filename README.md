@@ -115,12 +115,9 @@ threebody/train.py      loss = MAE + alpha * energy drift, training loop
 threebody/evaluate.py   test metrics
 scripts/                data generation, sweep, evaluation + figures
 tests/                  unit tests (energy, shapes, splits, causality)
-WALKTHROUGH.md          every design choice explained
 ```
 
 ## Method in brief
-
-See [WALKTHROUGH.md](WALKTHROUGH.md) for the reasoning behind each choice.
 
 - **Data:** bodies start at rest at (1, 0), (x₂, y₂) and −(r₁ + r₂), with
   (x₂, y₂) uniform in the left unit half-disc, as in Breen et al. G = m = 1.
